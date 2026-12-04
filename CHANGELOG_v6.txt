@@ -1,0 +1,46 @@
+=== TIERFORGE RPG EXPANSION v6.0.0 — CHANGELOG ===
+Minecraft 1.21.1 | NeoForge 21.1.119 | JDK 21 | modId: tierforge
+
+[1] İSİM VE SÜRÜM GÜNCELLEMESİ
+- Mod adı "TierForge Tools & Mines" -> "TierForge RPG Expansion" (v6.0.0) olarak güncellendi.
+- Çıktı JAR adı: tierforge-rpg-expansion-1.21.1-neoforge-6.0.0.jar.
+- modId (tierforge), tüm eski 45 item & 2 blok ID'si, DataComponent'ler, Attachment'lar ve tierforge:forge_refining tarif tipi %100 korundu.
+
+[2] GÖRSEL YENİLEME (PİKSEL-ART EXTRUDED SPRITE + AYRI CEL-SHADE PACK)
+- Tüm kutu tabanlı low-poly JSON modelleri kaldırıldı.
+- Yerine 32x32 (kılıç, kazma, balta, kürek, olta, kalkan, zırh, tarayıcı, rehber) ve 16x16 (külçe, kristal, yüzük, modül, cevher) piksel-art sprite modeller eklendi.
+- Modül takılı görünüm (_mod) ayrı 3D geometri yerine layer1 kaplama dokusu ile çalışır.
+- Dokulardan gömülü çizgi film/cel-shade dış hatları kaldırıldı; cel-shade ayrı bir resource pack (TierForge-CelShade-ResourcePack-1.21.1-v6.0.0.zip, pack_format 34) olarak ayrıldı.
+- tools/generate_textures.py eklendi; tüm PNG'ler kod değişmeden elle çizilenlerle değiştirilebilir.
+
+[3] KATEGORİ BAZLI ELDE TUTUŞ (HOLD PRESETS & CONFIG)
+- Kategori bazlı JSON display parent preset'leri oluşturuldu (preset_sword, preset_pickaxe, preset_axe, preset_shovel, preset_rod, preset_shield, preset_shield_blocking, preset_guidebook, preset_material).
+- Kılıçlar +%35 büyütüldü (TP scale 1.15, FP 0.88, ground 0.85), kavrama pivotu el üzerine ve bıçak ileri-yukarı bakacak şekilde hizalandı.
+- Opsiyonel istemci 1. şahıs ince ayarı (tierforge-client.toml -> item_hold_firstperson, varsayılan kapalı) RegisterClientExtensionsEvent ile eklendi.
+
+[4] MASTERY ZORLUĞU & ITEM EKRANI
+- totalXpForLevel (60*n*(n+1)) eğrisi ve mevcut Mastery kademeleri korundu.
+- Yeni Mastery kapıları: Lv. 8 / 16 / 26 / 38 / 50 + Track bazlı kullanım hedefleri + Aktif süre + Artan materyal (Ascension Core, Ancient Relic Shard, Celestial Binding, Lost Mine Relic).
+- tierforge-common.toml içine masteryDifficulty çarpanı (0.5 - 3.0) eklendi.
+- ItemProgressionScreen yenilendi: Mastery gereksinim çubukları, materyal ikon sayaçları, tamamen yerelleştirilmiş TR/EN metinler, kırpılma düzeltmesi.
+
+[5] YENİ ZIRH SETLERİ VE KALKANLAR (15 ITEM)
+- 3 Zırh Seti (1.21.1 ArmorMaterial + 64x32 layer_1/layer_2 dokular + Trim/Enchant tag'leri):
+  * Bronzeguard (T2, Iron üstü) + Bronzeguard Bulwark (420 dayanıklılık)
+  * Runeplate (T4, Diamond civarı) + Runeplate Aegis (820 dayanıklılık)
+  * Aetherbound (T6, Netherite civarı) + Aetherbound Bastion (1500 dayanıklılık)
+- Yeni ProgressTrack.DEFENSE, kalkan engelleme/hasar XP'si, Aegis Ward & Thorn Counter yetenekleri, dengeli tam set bonusları, tarifler ve Lost Mine Vault loot entegrasyonu.
+
+[6] 6 NADİR CEVHER BLOĞU (WORLDGEN)
+- Taş ve Derinkaya varyantlarıyla 12 yeni cevher bloğu: verdigris_ore, resonance_quartz_ore, runic_slate_ore, pyroclast_ore, abyssal_crystal_ore, aetherium_ore.
+- Nadir damar boyutları (2-5), neoforge:add_features (underground_ores), Fortune/Silk Touch loot table, c:ores / c:ores_in_ground tag'leri ve GeologicalScanner gerçek cevher sinyal taraması.
+
+[7] VERİ ODAKLI GÖRSEL GUIDEBOOK (16 -> 11 SAYFA)
+- 16 butonlu sol sidebar kaldırıldı; yerine ana menüde 11 kartlık ızgara ve breadcrumb gezintisi geldi.
+- Sayfalar assets/tierforge/guide/*.json üzerinden önbellekli layout motoruyla yüklenir, sayfa başına <=40 kelime, görsel odaklı.
+
+[8] MOD PAKETİ OPTİMİZASYONU, JEI VE RELICS (SOFT) UYUMU
+- blacklistedMods varsayılanına relics, artifacts, apotheosis, silentgear, irons_spellbooks, simplyswords, cataclysm vb. eklendi.
+- Envanter taraması 5 sn aralığa çekildi ve değişiklik hash'i ile değişmeyen envanterde atlama eklendi.
+- Çoklu kırma yetenekleri için ayrı config anahtarları, mayInteract/BreakEvent koruması ve c:ores desteği.
+- Opsiyonel JEI eklentisi (tierforge:forge_refining kategorisi) ve Relics soft-dependency (ordering=AFTER, Curios ring slot çakışmasız).

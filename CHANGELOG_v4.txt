@@ -1,0 +1,29 @@
+=== TIERFORGE TOOLS & MINES v4.0.0 CHANGELOG ===
+Minecraft 1.21.1 | NeoForge 21.1.119 | Geliştirici: Mithage
+
+1. EŞYA STAT OPTİMİZASYONU (ELDE TUTULAN EŞYALARDA SAĞLIK STATI KALDIRILDI):
+   - WEAPON_POOL, TOOL_POOL, RANGED_POOL ve FISHING_POOL havuzlarından Attributes.MAX_HEALTH tamamen kaldırıldı.
+   - MAX_HEALTH yalnızca giyilen zırhlar için ARMOR_POOL havuzunda bırakıldı.
+   - TierEvents.onItemAttributes içine çalışma zamanı koruması eklendi: eski v3 dünyalarından kalan elde tutulan eşyalarda da sağlık statı uygulanmaz.
+   - Tüm araç, silah, olta ve menzilli ekipman havuzları rollerine uygun 1.21.1 statlarıyla (Mining Efficiency, Submerged Mining Speed, Sweeping Damage Ratio, Attack Knockback, Oxygen Bonus vb.) optimize edildi.
+
+2. GUIDEBOOK (REHBER) OKUNABİLİRLİK & KAYDIRMA YENİLEMESİ:
+   - Metin taşması, alt kartlara binme ve pencere dışına çıkma sorunları tamamen çözüldü.
+   - enableScissor kırpma bölgesi, fare tekerleği (mouseScrolled), sürüklenebilir kaydırma çubuğu ve klavye ok/PageUp/PageDown tuşları eklendi.
+   - Tüm çözünürlük ve GUI Scale seviyelerinde otomatik boyutlanan duyarlı pencere yerleşimi eklendi.
+   - 17 özel yeteneğin tamamı tam açıklamalarıyla kaydırılabilir biçimde listelenir.
+
+3. GUIDEBOOK — CANLI 3x3 CRAFTING TABLE PREVIEW SİSTEMİ:
+   - Yeni GuideRecipeHelper doğrudan Minecraft 1.21.1 RecipeManager üzerinden gerçek crafting tariflerini okur (sahte/statik tarif içermez).
+   - 17 özel eşyanın tamamı (6 Kazma, 2 Olta, 2 Kılıç, 2 Toplayıcılık Aracı, 4 Katalizör, 1 Rehber Kitap) 3x3 ızgara, sonuç slotu, gerekli malzeme listesi ve gerçek Minecraft hover tooltip'leri ile görüntülenir.
+   - Şekilsiz tarifler için "Şekilsiz" rozeti, birden fazla tarifi olan eşyalar için "< 1/N >" tarif değiştirici bulunur; craft edilemeyen eşyalarda tarif alanı gösterilmez.
+
+4. MODA ÖZGÜN ENDÜSTRİYEL MADENCİLİK RESOURCE PACK (1.21.1 / pack_format 34):
+   - 17 özel eşyanın tamamı antrasit, dövme çelik, bakır/bronz, altın ve cevher vurgulu 16x16 vanilla-uyumlu pixel-art dokularla yeniden çizildi.
+   - Mod içine varsayılan olarak entegre edildi ve ayrıca bağımsız TierForge-ResourcePack-1.21.1-v4.zip paketi oluşturuldu.
+
+5. GENEL UI / UX BÜTÜNLÜĞÜ:
+   - TierForgeGuiTheme ortak endüstriyel madencilik paletiyle (antrasit, metalik çerçeve, bakır köşe vurguları, altın aksan) yenilendi.
+   - ItemProgressionScreen ve TierForgeHubScreen tüm GUI Scale seviyelerine uyumlu hale getirildi.
+   - Yetenek satırları, başarımlar ve araç kartlarına hover efektleri ve açıklayıcı tooltip'ler eklendi.
+   - Hub -> Araçlar sekmesinden herhangi bir araca tıklayarak doğrudan Rehber'deki canlı Crafting Preview sayfasına geçiş eklendi.

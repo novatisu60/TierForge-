@@ -1,0 +1,30 @@
+=== TIERFORGE RPG EXPANSION v7.0.0 — MAJOR UPDATE CHANGELOG ===
+Minecraft 1.21.1 | NeoForge 21.1.119 | JDK 21 | modId: tierforge
+
+[1] GUIDEBOOK KAPSAMLI YENIDEN TASARIM (RPG ANSIKLOPEDISI)
+- Tum sayfalardaki gereksiz progress bar (stat_bar) yigilmalari kaldirildi; progress bar yalnizca gercek ilerleme takibi gerektiren Ustalik (Mastery) bolumune ve canli tutulan esya XP onizlemesine sinirlandirildi.
+- Sayfa turune ozgu 10+ yeni gorsel bilesen eklendi: 3D Vitrin Kaidesi (showcase_banner), Adim Kartlari (step_cards), Zirh Sinif Karsilastirma (armor_compare), Canli RingSpec Listesi (ring_roster), 3 Asamali Demirhane Akisi (stage_flow), Moduler Yuva Gostergeleri (slot_tiers), Spell Atlas Portallari (atlas_portal / spell_links).
+- Ana menuye kategori filtreleri (Tumu / Temel / Ekipman / Buyu / Dunya), yumusak sayfa gecis animasyonu, dinamik cozunurluk olcekleme ve 9-slice koyu obsidyen + altin RPG cerceve dokulari eklendi.
+
+[2] SPELL ATLAS TAM ENTEGRASYONU & OPTİMİZASYON
+- Yeni SpellAtlasScreen + SpellAtlasRegistry + assets/tierforge/spell_atlas/spells.json ile 6 okul (Piromansi, Run Korumasi, Eter & Hiclik, Sismik Yer, Gelgit & Ucurum, Ruzgar & Doga) ve 15 senkronize kayit eklendi.
+- Guidebook, Hub ve Spell Atlas arasinda cift yonlu derin baglanti (deep-link) olusturuldu: Guidebook yetenek kartlarindan dogrudan ilgili Spell Atlas buyusune, Spell Atlas ekipman slotlarindan dogrudan Guidebook tarif zincirine gecis yapilabilir.
+- Yeni com.tierforge.compat.SpellAtlasCompat katmani ile spell_atlas / spellatlas / irons_spellbooks modlari icin guvenli, onbellekli, sifir-cokme garantili soft-dependency entegrasyonu eklendi.
+
+[3] YUZUK SISTEMI KATEGORI BAZLI DENGE & PERFORMANS
+- 6 yuzuk kategorilerine (Mining, Defense, Mobility, Aquatic, Combat, Sovereign) gore hafifce guclendirildi ve ayristirildi (Step Height, Sweeping Damage, Armor Toughness, Water Movement).
+- Aether Sovereign + ikincil yuzuk kombinasyonlarinda asiri istiflenmeyi onlemek icin config kontrollu ortusme carpani (ringOverlapDamping, varsayilan %75) eklendi; benzersiz nitelikler %100 korunur.
+
+[4] ZIRH SISTEMI SINIF FARKLILASTIRMA & BUYU DIRENCI
+- Bronzeguard (T2 Agir Oncu): 16 Zirh, 1.0 Sertlik, +0.05 Savrulma, Tam Set +2 Can / +%8 Kazi / +%10 Savrulma.
+- Runeplate (T4 Orta Runik Savas Buyucusu): 19 Zirh, 2.25 Sertlik, 22 Buyu, Tam Set +4 Can / +1.5 Sertlik / +%8 Hasar + %15 Buyu Hasari Direnci.
+- Aetherbound (T6 Cevik Gok Zirhi): 20 Zirh, 3.0 Sertlik, 24 Buyu, Tam Set +6 Can / +%10 Hiz / +%12 Savrulma / +2 Guvenli Dusus + %12 Buyu & Element Direnci.
+- Eslesen zirh seti + TierForge kalkani ile bloklamada %25 ekstra kalkan dayaniklilik korumasi eklendi.
+
+[5] LOW-POLY 3D MODELLEMEYE DONUS & 3D ZIRH SILUETLERI
+- Tum 60 non-block item (+12 _mod 3D rezonans bilezikli varyant + 3 _blocking kalkan) icin ozgun low-poly 3D JSON modelleri ve cel-shaded 32x32 materyal atlas dokulari olusturuldu.
+- Yeni TierForgeArmorModels ile giyilen Bronzeguard (sorguc + agir omuzluk), Runeplate (boynuzlu runik migfer + katmanli omuzluk) ve Aetherbound (goksel tac + kanatli paladin omuzluk) icin 3D HumanoidModel eklentileri baglandi.
+
+[6] MODA OZEL BAGIMSIZ RESOURCE PACK (TierForge-ArcaneVisuals-ResourcePack-1.21.1-v7.0.0.zip)
+- Yalnizca assets/tierforge/ isim alanini icerir; vanilla Minecraft ve diger modlara sifir mudahale.
+- OptiFine / Polytone gerektirmez: TierForgeClient icindeki tierforge:enchanted ozelligi + NeoForge 1.21.1 yerel fullbright (neoforge_data) ve 6 kategoriye ozel animasyonlu aura dokulari ile buyulu esyalara ozel 3D parlak dis hat (Enchantment Outlines) ekler.

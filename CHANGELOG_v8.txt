@@ -1,0 +1,15 @@
+=== TIERFORGE RPG EXPANSION v8.0.0 — MAJOR OVERHAUL CHANGELOG ===
+Minecraft 1.21.1 | NeoForge 21.1.119 | JDK 21 | modId: tierforge
+
+[1] RESOURCE PACK & 3D GORSEL KIMLIK YENILEMESI (64x64 CEL-SHADED RPG)
+- 60 adet ozel item materyal atlasi 32x32 -> 64x64 cozunurluge (4x detay) yukseltildi; mevcut 3D JSON UV koordinatlari ([0.5..7.5], [8.5..15.5]) birebir korunarak cel-shaded metal, kristal, tas/obsidyen, deri ve emissive parilti dokulari olusturuldu.
+- Resource pack icinde eksik olan 17 blok/cevher/forge dokusu (6 cevher + 6 deepslate cevher + 4 Advanced Forge yuzeyi + Ancient Mineral Cluster) yeniden tasarlanip hem moda hem resource pack'e eklendi.
+- 7 GUI doku sayfasi (9-slice obsidyen-bronz paneller, kartlar, normal/hover slotlar, animasyonlu XP cubugu, category_icons.png ve rank_tier_badges.png) birlesik Fantasy RPG temasina kavusturuldu.
+- 6 zirh katmani (64x32) ve pack.png (64x64) yenilendi.
+
+[2] ITEM PROGRESSION REWORK & ZORLUK DENGESI
+- ItemProgressData.totalXpForLevel(n) formulu 60*n*(n+1) -> 110*n*(n+1) + 4.5*n^3 olarak dengelendi (Lv 50 icin 147.000 XP -> 800.159 XP, ~5.44x uzun vadeli RPG ilerlemesi). Mevcut dunya kayitlari korunur.
+- ProgressionLogic.computeTierDifficultyDivisor eklendi: Yuksek tier (T1->T6: 1.00x->1.85x) ve yuksek nadirlik (Common->Mythic: 1.00x->1.30x) esyalar artik daha anlamli emek gerektirir.
+- TierDetector guncellendi: Tum 6 RPG Yuzugu ve 2 Jeolojik Tarayici progression sistemine dahil edildi.
+- Aktif yuzukler her tick yuk olusturmadan ilgili aksiyonlardan %25 rezonans XP kazanir ve RingEffectHandler uzerinden seviye/ustaliga gore kontrollu (%40 tavan) stat artisi saglar.
+- TierEvents icinde stat artislari azalan verimli (sqrt) egriye cekildi ve tum gelisebilir esyalarin tooltip'ine canli Lv. X/50 + Mastery (%) satiri eklendi.
